@@ -1,0 +1,357 @@
+/* ==============================================
+   /picks 精选视频·文章跳转页（哑光深色 + 发丝金线，同站内口径）
+   类名一律 pk- 前缀，独立于 globals.css（铁律：globals 加类前必查重）
+   ============================================== */
+
+/* ---- 投稿主按钮（ToolHeader actions 槽 + 空态复用） ---- */
+.pk-submit-btn {
+  padding: 0.55rem 1.4rem;
+  border: 1px solid rgba(168, 139, 70, 0.45);
+  border-radius: 0.5rem;
+  background: rgba(168, 139, 70, 0.08);
+  color: #d4a853;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.pk-submit-btn:hover {
+  border-color: rgba(168, 139, 70, 0.8);
+  background: rgba(168, 139, 70, 0.16);
+}
+.pk-submit-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.pk-cancel-btn {
+  padding: 0.55rem 1.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: #a1a1aa;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.pk-cancel-btn:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #e4e4e7;
+}
+
+/* ---- 筛选 tabs ---- */
+.pk-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding-bottom: 0.75rem;
+}
+.pk-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  background: transparent;
+  color: #a1a1aa;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.pk-tab:hover {
+  color: #e4e4e7;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+.pk-tab--on {
+  color: #d4a853;
+  border-color: rgba(168, 139, 70, 0.55);
+  background: rgba(168, 139, 70, 0.08);
+}
+.pk-tab-count {
+  font-size: 0.72rem;
+  color: #71717a;
+}
+.pk-tab--on .pk-tab-count {
+  color: rgba(212, 168, 83, 0.75);
+}
+
+/* ---- 卡片墙 ---- */
+.pk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 0.9rem;
+}
+.pk-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  background: rgba(24, 24, 27, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 0.75rem;
+  overflow: hidden; /* 封面顶到圆角边 */
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.pk-card:hover {
+  border-color: rgba(168, 139, 70, 0.45);
+  transform: translateY(-2px);
+}
+
+/* ---- 封面区（16:9，占满卡宽） ---- */
+.pk-cover {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #101012;
+  flex: none;
+}
+.pk-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* 封面右下角小播放符：视频卡悬停浮现，静态时半隐 */
+.pk-cover-play {
+  position: absolute;
+  right: 0.55rem;
+  bottom: 0.45rem;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: rgba(9, 9, 11, 0.62);
+  border: 1px solid rgba(168, 139, 70, 0.5);
+  color: #d4a853;
+  font-size: 0.62rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.85;
+  transition: opacity 0.2s, background 0.2s;
+}
+.pk-card:hover .pk-cover-play {
+  opacity: 1;
+  background: rgba(9, 9, 11, 0.85);
+}
+/* 无封面占位：类型大字符 + 发丝金线，克制不抢戏 */
+.pk-cover--ph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(120% 140% at 20% 0%, rgba(168, 139, 70, 0.07), transparent 55%),
+    #101012;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+.pk-cover--ph span {
+  font-size: 2rem;
+  line-height: 1;
+  color: rgba(212, 168, 83, 0.34);
+  text-shadow: 0 0 24px rgba(168, 139, 70, 0.18);
+}
+.pk-cover--video.pk-cover--ph span {
+  padding-left: 0.3rem; /* ▶ 字符视觉居中修正 */
+}
+
+/* 封面之后的正文区统一内边距 */
+.pk-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.95rem 1.05rem 1.05rem;
+  flex: 1; /* 撑满卡高，让 pk-foot 沉底 */
+}
+.pk-badges {
+  display: flex;
+  gap: 0.45rem;
+}
+.pk-kind {
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  padding: 0.14rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(168, 139, 70, 0.4);
+  color: #d4a853;
+}
+.pk-plat {
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  padding: 0.14rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #a1a1aa;
+}
+.pk-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.45;
+  color: #fafafa;
+  /* 两行截断，长了省略 */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.pk-author {
+  margin: -0.35rem 0 0;
+  font-size: 0.8rem;
+  color: #8e8e96;
+}
+.pk-blurb {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: #b9b9c0;
+}
+.pk-foot {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05); /* 发丝线 */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.pk-submitter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: #a1a1aa;
+}
+.pk-ring {
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  border: 1px solid rgba(168, 139, 70, 0.55);
+  color: #d4a853;
+  font-size: 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.pk-go {
+  font-size: 0.8rem;
+  color: #71717a;
+  transition: color 0.2s;
+}
+.pk-card:hover .pk-go {
+  color: #d4a853;
+}
+
+/* ---- 空态 / 提示 ---- */
+.pk-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 3.5rem 1.5rem;
+  background: rgba(24, 24, 27, 0.45);
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  border-radius: 0.75rem;
+}
+.pk-empty-title {
+  margin: 0;
+  font-size: 1.05rem;
+  color: #e4e4e7;
+}
+.pk-hint {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #a1a1aa;
+}
+.pk-note {
+  margin: 1.5rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.7;
+  color: #71717a;
+}
+
+/* ---- 投稿弹窗 ---- */
+.pk-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(9, 9, 11, 0.72);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.pk-modal-card {
+  width: min(430px, 100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #18181b;
+  border: 1px solid rgba(168, 139, 70, 0.35);
+  border-radius: 0.9rem;
+  padding: 1.5rem 1.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.pk-modal-title {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #fafafa;
+}
+.pk-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.pk-field span {
+  font-size: 0.78rem;
+  color: #a1a1aa;
+}
+.pk-field input {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.5rem;
+  background: rgba(9, 9, 11, 0.6);
+  color: #fafafa;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.pk-field input:focus {
+  border-color: rgba(168, 139, 70, 0.6);
+}
+.pk-field input::placeholder {
+  color: #5c5c66;
+}
+.pk-form-err {
+  margin: 0;
+  font-size: 0.83rem;
+  color: #f87171;
+}
+.pk-modal-btns {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+}
+.pk-done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1.5rem 0 1rem;
+  text-align: center;
+}
+.pk-done-title {
+  margin: 0;
+  font-size: 1.15rem;
+  color: #d4a853;
+}
+
+/* ---- 移动端 ---- */
+@media (max-width: 640px) {
+  .pk-grid {
+    grid-template-columns: 1fr;
+  }
+  .pk-tabs {
+    overflow-x: auto;
+  }
+}
